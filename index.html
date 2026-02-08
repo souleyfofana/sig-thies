@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="./resources/ol.css">
+    <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+    <link rel="stylesheet" type="text/css" href="resources/horsey.min.css">
+    <link rel="stylesheet" type="text/css" href="resources/ol-search-layer.min.css">
+    <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+    <link rel="stylesheet" href="./resources/qgis2web.css">
+    <link rel="stylesheet" href="./resources/modern-app.css">
+    <link rel="stylesheet" href="./resources/ol-adjustments.css">
+    <title>SIG Thiès - Cartographie Interactive</title>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>SIG Thiès</h1>
+            </div>
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="#" class="nav-link" data-action="home">
+                    <i class="fas fa-home"></i> Accueil
+                </a>
+                <a href="#" class="nav-link" data-action="about">
+                    <i class="fas fa-info-circle"></i> À propos
+                </a>
+                <div class="search-dropdown">
+                    <button class="nav-link search-btn">
+                        <i class="fas fa-search"></i> Recherche
+                    </button>
+                    <div class="dropdown-content">
+                        <input type="text" id="search-localite" placeholder="Rechercher localité..." class="search-input">
+                        <input type="text" id="search-arrondissement" placeholder="Rechercher arrondissement..." class="search-input">
+                        <input type="text" id="search-ecole" placeholder="Rechercher école..." class="search-input">
+                    </div>
+                </div>
+                <a href="#" class="nav-link" data-action="spatial-query">
+                    <i class="fas fa-search-location"></i> Requête Spatiale
+                </a>
+                <a href="#" class="nav-link" data-action="attribute-query">
+                    <i class="fas fa-table"></i> Requête Attributaire
+                </a>
+                <a href="#" class="nav-link" data-action="download">
+                    <i class="fas fa-download"></i> Télécharger
+                </a>
+                <a href="#" class="nav-link" data-action="measure">
+                    <i class="fas fa-ruler"></i> Mesure
+                </a>
+            </div>
+            <div class="navbar-toggle" id="navbarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Left Panel - Layers -->
+        <div class="left-panel panel-toggle" id="leftPanel">
+            <div class="panel-header">
+                <h2><i class="fas fa-layer-group"></i> Couches</h2>
+                <button class="panel-close-btn" id="closeLeftPanel">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            <div class="panel-content">
+                <div id="layers-list" class="layers-list"></div>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div id="map" class="map-container">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="bottom-controls">
+        <div class="coordinates-display">
+            <span id="coordinates">Lat: 0.00°, Lon: 0.00°</span>
+        </div>
+        <div class="scale-display">
+            <div id="scale-bar" class="scale-bar"></div>
+            <span id="scale-text">1 : 1000000</span>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>À Propos - SIG Thiès</h2>
+            <p><strong>Système d'Information Géographique - Région de Thiès</strong></p>
+            <p>Application cartographique interactive créée avec <strong>OpenLayers</strong> et transformée depuis QGIS2Web, offrant une interface moderne et intuitive pour explorer les données géospatiales de la région de Thiès au Sénégal.</p>
+            
+            <h3>Couches Disponibles</h3>
+            <table class="layers-info">
+                <tr>
+                    <th>Couche</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                </tr>
+                <tr>
+                    <td><strong>Département</strong></td>
+                    <td>Limites administrative du département de Thiès, avec distinction des sous-divisions (MBOUR, THIES, TIVAOUANE)</td>
+                    <td>Polygone</td>
+                </tr>
+                <tr>
+                    <td><strong>Arrondissement</strong></td>
+                    <td>Divisions administratives au niveau des arrondissements</td>
+                    <td>Polygone</td>
+                </tr>
+                <tr>
+                    <td><strong>Routes</strong></td>
+                    <td>Réseau routier principal et secondaire de la région</td>
+                    <td>Ligne</td>
+                </tr>
+                <tr>
+                    <td><strong>Hydrographie</strong></td>
+                    <td>Elements hydrologiques : fleuves, cours d'eau, lacs</td>
+                    <td>Ligne/Polygone</td>
+                </tr>
+                <tr>
+                    <td><strong>Localité</strong></td>
+                    <td>Localités et points d'intérêt de la région</td>
+                    <td>Point</td>
+                </tr>
+                <tr>
+                    <td><strong>Écoles</strong></td>
+                    <td>Établissements scolaires dans la région</td>
+                    <td>Point</td>
+                </tr>
+            </table>
+
+            <h3>Fonctionnalités</h3>
+            <ul>
+                <li><i class="fas fa-map"></i> <strong>Navigation interactive</strong> : zoomer, déplacer, géolocalisation</li>
+                <li><i class="fas fa-layer-group"></i> <strong>Gestion des couches</strong> : afficher/masquer les couches</li>
+                <li><i class="fas fa-map"></i> <strong>Fonds de carte</strong> : plusieurs fonds de carte disponibles</li>
+                <li><i class="fas fa-search"></i> <strong>Requêtes</strong> : spatiales et attributaires</li>
+                <li><i class="fas fa-search-location"></i> <strong>Recherche</strong> : localités, arrondissements, écoles</li>
+                <li><i class="fas fa-ruler"></i> <strong>Mesure</strong> : distances et surfaces</li>
+                <li><i class="fas fa-download"></i> <strong>Téléchargement</strong> : exportation en CSV ou GeoJSON</li>
+                <li><i class="fas fa-crosshairs"></i> <strong>Coordonnées dynamiques</strong> : affichage des coordonnées en temps réel</li>
+            </ul>
+
+            <h3>Informations Techniques</h3>
+            <p><strong>Projection :</strong> EPSG:3857 (Web Mercator) / EPSG:4326 (WGS84)</p>
+            <p><strong>Technologie :</strong> OpenLayers 6+, JavaScript ES6, CSS3</p>
+            <p><strong>Formats supportés :</strong> GeoJSON, CSV</p>
+
+            <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
+                <strong>SIG Thiès v1.0</strong> - Dernière mise à jour: Février 2026 | 
+                Créé par: Université Alioune Diop de Kaolack (UAM)
+            </p>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="downloadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Télécharger les Données</h2>
+            <p>Sélectionnez une couche et un format pour télécharger les données:</p>
+            <div class="download-section">
+                <label for="download-layer">Couche:</label>
+                <select id="download-layer">
+                    <option value="">-- Sélectionnez une couche --</option>
+                    <option value="Departement">Département</option>
+                    <option value="Arrondissement">Arrondissement</option>
+                    <option value="Routes">Routes</option>
+                    <option value="Hydrographie">Hydrographie</option>
+                    <option value="Localite">Localité</option>
+                    <option value="Ecoles">Écoles</option>
+                </select>
+            </div>
+            <div class="download-section">
+                <label>Format:</label>
+                <div class="format-buttons">
+                    <button id="download-geojson" class="format-btn"><i class="fas fa-file-code"></i> GeoJSON</button>
+                    <button id="download-csv" class="format-btn"><i class="fas fa-file-csv"></i> CSV</button>
+                </div>
+            </div>
+            <p id="download-status" style="margin-top: 15px; color: #666; font-size: 13px;"></p>
+        </div>
+    </div>
+
+    <!-- Attribute Query Modal -->
+    <div id="attributeQueryModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Requête Attributaire</h2>
+            <p>Cliquez sur une entité sur la carte pour afficher ses attributs, ou utilisez les filtres:</p>
+            <div class="query-section">
+                <label for="query-layer">Couche:</label>
+                <select id="query-layer">
+                    <option value="">-- Sélectionnez une couche --</option>
+                    <option value="Departement">Département</option>
+                    <option value="Arrondissement">Arrondissement</option>
+                    <option value="Routes">Routes</option>
+                    <option value="Hydrographie">Hydrographie</option>
+                    <option value="Localite">Localité</option>
+                    <option value="Ecoles">Écoles</option>
+                </select>
+            </div>
+            <div id="attribute-results" style="margin-top: 15px; max-height: 300px; overflow-y: auto;"></div>
+        </div>
+    </div>
+    <script src="resources/qgis2web_expressions.js"></script>
+    <script src="./resources/config.js"></script>
+    <script src="./resources/functions.js"></script>
+    <script src="./resources/ol.js"></script>
+    <script src="resources/proj4.js"></script>
+    <script src="resources/horsey.min.js"></script>
+    <script src="resources/ol-search-layer.js"></script>
+    <script src="./resources/ol-layerswitcher.js"></script>
+    <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+    <script src="layers/Departement_3.js"></script>
+    <script src="layers/Arrondissment_4.js"></script>
+    <script src="layers/Routes_5.js"></script>
+    <script src="layers/Hydrographie_6.js"></script>
+    <script src="layers/Localit_7.js"></script>
+    <script src="layers/Ecoles_8.js"></script>
+    <script src="styles/Departement_3_style.js"></script>
+    <script src="styles/Arrondissment_4_style.js"></script>
+    <script src="styles/Routes_5_style.js"></script>
+    <script src="styles/Hydrographie_6_style.js"></script>
+    <script src="styles/Localit_7_style.js"></script>
+    <script src="styles/Ecoles_8_style.js"></script>
+    <script src="./layers/layers.js" type="text/javascript"></script>
+    <script src="./resources/Autolinker.min.js"></script>
+    <script src="./resources/qgis2web.js"></script>
+    <script src="./resources/cleanup.js"></script>
+    <script src="./resources/interactions.js"></script>
+    <script src="./resources/modern-app.js"></script>
+</body>
+</html>

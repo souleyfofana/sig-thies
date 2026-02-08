@@ -1,0 +1,269 @@
+/* OpenLayers Adjustments for Modern App */
+
+/* Hide default OpenLayers controls that we've repositioned */
+.ol-fullscreen,
+.ol-rotate,
+.ol-attribution {
+    display: block !important;
+}
+
+/* Adjust map container height */
+#map {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Zoom control repositioned to top right */
+.ol-zoom {
+    top: 80px !important;
+    left: auto !important;
+    right: 20px !important;
+    background-color: white !important;
+    border-radius: 4px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+.ol-zoom button {
+    background-color: white !important;
+    color: #1f2937 !important;
+    border: 1px solid #ddd !important;
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 18px !important;
+}
+
+.ol-zoom button:hover {
+    background-color: #f3f4f6 !important;
+}
+
+/* Fix scale line */
+.ol-scale-line {
+    background: white !important;
+    border: 1px solid #999 !important;
+    border-top: none !important;
+    color: #000 !important;
+    font-size: 10px !important;
+}
+
+.ol-scale-line-inner {
+    border: 1px solid #999 !important;
+    border-right: none !important;
+    border-top: none !important;
+    color: #000 !important;
+}
+
+/* Attribution - hide unwanted elements */
+.ol-attribution {
+    background: rgba(255, 255, 255, 0.8) !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    border-radius: 4px !important;
+    bottom: 50px !important;
+    right: 30px !important;
+}
+
+.ol-attribution a {
+    color: #0066cc !important;
+    text-decoration: none;
+}
+
+.ol-attribution a:hover {
+    color: #0052a3 !important;
+    text-decoration: underline;
+}
+
+.ol-attribution button {
+    background-color: rgba(255, 255, 255, 0.4) !important;
+    border: 1px solid #999 !important;
+}
+
+/* Hide Google Maps link */
+.ol-attribution a[href*="google.com"],
+.ol-attribution a[href*="maps.google"],
+.ol-control > .ol-unselectable > a[href*="google"] {
+    display: none !important;
+}
+
+/* Geolocate button */
+.geolocate {
+    background-color: white !important;
+    border-radius: 4px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+.geolocate-button {
+    background-color: white !important;
+    border: 1px solid #ddd !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 3px !important;
+    color: #1f2937 !important;
+    font-size: 16px !important;
+    cursor: pointer !important;
+}
+
+.geolocate-button:hover {
+    background-color: #f3f4f6 !important;
+}
+
+/* Measure control */
+.measure-control {
+    background-color: white !important;
+    border-radius: 4px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15) !important;
+    padding: 4px !important;
+}
+
+.measure-button {
+    background-color: white !important;
+    border: 1px solid #ddd !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 3px !important;
+    color: #1f2937 !important;
+    font-size: 16px !important;
+    cursor: pointer !important;
+}
+
+.measure-button:hover {
+    background-color: #f3f4f6 !important;
+}
+
+.measure-control select,
+.measure-control label {
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    display: none !important;
+}
+
+/* Search controls */
+.photon-geocoder-autocomplete,
+.search-layer {
+    background-color: white !important;
+    border-radius: 4px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15) !important;
+    display: flex !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    align-items: center !important;
+}
+
+.search-layer input,
+.photon-input,
+.gcd-gl-input {
+    padding: 6px 8px !important;
+    border: 1px solid #ddd !important;
+    border-radius: 3px !important;
+    font-size: 12px !important;
+    min-width: 150px !important;
+}
+
+.search-layer button,
+.photon-geocoder-autocomplete button,
+.gcd-gl-btn {
+    background-color: #2563eb !important;
+    color: white !important;
+    border: none !important;
+    padding: 6px 10px !important;
+    border-radius: 3px !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+}
+
+.search-layer button:hover,
+.photon-geocoder-autocomplete button:hover,
+.gcd-gl-btn:hover {
+    background-color: #1d4ed8 !important;
+}
+
+/* Layer switcher */
+.layer-switcher {
+    top: 20px !important;
+    right: 20px !important;
+    background-color: white !important;
+    border-radius: 4px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+.layer-switcher > button {
+    background-color: white !important;
+    border: 1px solid #ddd !important;
+    width: 36px !important;
+    height: 36px !important;
+}
+
+/* Title control */
+.top-right-title {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.top-right-title h2 {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #1e3a8a !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    padding: 10px 15px !important;
+    border-radius: 4px !important;
+    margin: 0 !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Popup styling */
+.ol-popup {
+    max-width: 400px !important;
+    z-index: 200 !important;
+}
+
+.ol-popup table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.ol-popup table tr {
+    border-bottom: 1px solid #eee;
+}
+
+.ol-popup table th,
+.ol-popup table td {
+    padding: 6px;
+    text-align: left;
+}
+
+.ol-popup table th {
+    background-color: #f3f4f6;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.ol-popup table img {
+    max-width: 200px;
+    height: auto;
+}
+
+.ol-popup table video,
+.ol-popup table audio {
+    max-width: 100%;
+}
+
+/* Scrollbar adjustments */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
